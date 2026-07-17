@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yashraj Shrivastava — Signal, Security &amp; Systems</title>
+<meta name="description" content="Portfolio of Yashraj Shrivastava — cryptographic systems research, quantitative finance, and applied AI/ML.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #14171c;
+    --bg-soft: #181c22;
+    --panel: #1b2027;
+    --panel-2: #20262e;
+    --line: #2a3038;
+    --text: #e9e7df;
+    --text-dim: #a6afba;
+    --text-faint: #6d7885;
+    --amber: #e3a83b;
+    --amber-soft: rgba(227,168,59,0.16);
+    --teal: #56a99f;
+    --teal-soft: rgba(86,169,159,0.14);
+    --radius: 10px;
+    --maxw: 1040px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(227,168,59,0.05), transparent 60%),
+      radial-gradient(900px 500px at 100% 10%, rgba(86,169,159,0.05), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+  ::selection{background:var(--amber-soft); color:var(--text);}
+
+  a:focus-visible,
+  button:focus-visible,
+  .icon-btn:focus-visible{
+    outline:2px solid var(--amber);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(20,23,28,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+    max-width:var(--maxw); margin:0 auto;
+  }
+  .nav-mark{
+    font-family:var(--mono); font-size:14px; letter-spacing:0.06em;
+    color:var(--text); text-decoration:none;
+  }
+  .nav-mark span{color:var(--amber);}
+  nav.nav-links{display:flex; gap:26px;}
+  nav.nav-links a{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:0.06em;
+    text-transform:uppercase; text-decoration:none; color:var(--text-dim);
+    transition:color .2s ease;
+  }
+  nav.nav-links a:hover{color:var(--amber);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 0 40px;
+    position:relative;
+  }
+  .eyebrow-row{
+    display:flex; flex-wrap:wrap; gap:10px;
+    margin-bottom:26px;
+  }
+  .tag{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--amber);
+    border:1px solid rgba(227,168,59,0.35);
+    background:var(--amber-soft);
+    padding:5px 10px; border-radius:100px;
+  }
+  .tag.teal{
+    color:var(--teal);
+    border-color:rgba(86,169,159,0.35);
+    background:var(--teal-soft);
+  }
+  h1.name{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(2.4rem, 6vw, 4.4rem);
+    line-height:1.02;
+    margin:0 0 18px;
+    letter-spacing:-0.01em;
+  }
+  p.thesis{
+    font-size:clamp(1.05rem, 2vw, 1.3rem);
+    color:var(--text-dim);
+    max-width:640px;
+    margin:0 0 34px;
+  }
+  mark.hl{
+    background:var(--amber-soft);
+    color:var(--text);
+    padding:0 5px;
+    border-radius:4px;
+    box-decoration-break:clone;
+    -webkit-box-decoration-break:clone;
+  }
+  mark.hl.teal{background:var(--teal-soft);}
+
+  .cta-row{display:flex; flex-wrap:wrap; gap:14px; margin-bottom:56px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px;
+    font-family:var(--mono); font-size:13px; letter-spacing:0.03em;
+    text-decoration:none; padding:11px 18px; border-radius:8px;
+    border:1px solid var(--line); color:var(--text);
+    transition:border-color .2s ease, transform .15s ease, background .2s ease;
+  }
+  .btn svg{width:16px; height:16px; flex:none;}
+  .btn.primary{
+    background:var(--amber); color:#191510; border-color:var(--amber);
+    font-weight:600;
+  }
+  .btn.primary:hover{transform:translateY(-1px); background:#eeb654;}
+  .btn:not(.primary):hover{border-color:var(--amber); color:var(--amber); transform:translateY(-1px);}
+
+  /* signature waveform */
+  .waveform{width:100%; height:90px; display:block; margin-bottom:8px;}
+  .waveform path{
+    fill:none; stroke:url(#waveGrad); stroke-width:1.6;
+    stroke-linecap:round;
+    stroke-dasharray:1400;
+    stroke-dashoffset:1400;
+    animation:draw 2.4s ease-out forwards;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:64px 0;}
+  section + section{border-top:1px solid var(--line);}
+  .eyebrow{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--text-faint);
+    display:flex; align-items:center; gap:10px; margin-bottom:10px;
+  }
+  .eyebrow svg{width:16px; height:16px; color:var(--amber);}
+  h2.section-title{
+    font-family:var(--display); font-size:clamp(1.5rem, 3vw, 2rem);
+    margin:0 0 34px; font-weight:600;
+  }
+
+  /* about grid */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:36px;}
+  .about-copy p{color:var(--text-dim); margin:0 0 14px;}
+  .edu-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px 22px;
+  }
+  .edu-card + .edu-card{margin-top:14px;}
+  .edu-card h3{margin:0 0 4px; font-family:var(--display); font-size:1.02rem;}
+  .edu-meta{font-family:var(--mono); font-size:12.5px; color:var(--text-faint); margin-bottom:6px;}
+  .edu-score{font-family:var(--mono); font-size:13px; color:var(--amber);}
+
+  /* experience cards */
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px 28px; margin-bottom:20px;
+  }
+  .card-head{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    gap:16px; flex-wrap:wrap; margin-bottom:14px;
+  }
+  .card-head h3{font-family:var(--display); font-size:1.2rem; margin:0 0 4px;}
+  .card-org{color:var(--text-dim); font-size:0.95rem;}
+  .card-period{font-family:var(--mono); font-size:12px; color:var(--text-faint); white-space:nowrap;}
+  .domain-tag{
+    font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--teal); background:var(--teal-soft); border:1px solid rgba(86,169,159,0.3);
+    padding:4px 9px; border-radius:100px; display:inline-block; margin-bottom:12px;
+  }
+  ul.bullets{margin:0; padding-left:20px; color:var(--text-dim);}
+  ul.bullets li{margin-bottom:8px; font-size:0.96rem;}
+  ul.bullets li:last-child{margin-bottom:0;}
+
+  /* meter */
+  .meter-box{
+    margin-top:18px; padding-top:16px; border-top:1px dashed var(--line);
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .meter-label{font-family:var(--mono); font-size:11.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.08em;}
+  .meter-track{
+    flex:1; min-width:160px; height:8px; background:var(--panel-2);
+    border-radius:100px; overflow:hidden; border:1px solid var(--line);
+  }
+  .meter-fill{
+    height:100%; width:0%; border-radius:100px;
+    background:linear-gradient(90deg, var(--teal), var(--amber));
+    animation:fillMeter 1.6s 0.3s ease-out forwards;
+  }
+  @keyframes fillMeter{ to{ width:100%; } }
+  .meter-val{font-family:var(--mono); font-size:13px; color:var(--amber); white-space:nowrap;}
+
+  /* projects */
+  .project-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .chip-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
+  .chip{
+    font-family:var(--mono); font-size:11.5px; color:var(--text-dim);
+    background:var(--panel-2); border:1px solid var(--line);
+    padding:4px 10px; border-radius:6px;
+  }
+
+  /* skills */
+  .skills-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:20px;}
+  .skill-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px 22px;
+  }
+  .skill-card h3{
+    display:flex; align-items:center; gap:9px;
+    font-family:var(--display); font-size:1rem; margin:0 0 14px; font-weight:600;
+  }
+  .skill-card h3 svg{width:18px; height:18px; color:var(--amber); flex:none;}
+  .chip.mini{font-size:11px;}
+
+  /* leadership / certs */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .simple-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px 22px;
+  }
+  .simple-card h3{margin:0 0 3px; font-family:var(--display); font-size:1.02rem;}
+  .simple-card .role{color:var(--amber); font-family:var(--mono); font-size:12px; margin-bottom:8px;}
+  .simple-card p{margin:0; color:var(--text-dim); font-size:0.92rem;}
+  .cert-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px;}
+  .cert-list li{
+    display:flex; align-items:center; gap:10px;
+    font-size:0.95rem; color:var(--text-dim);
+    background:var(--panel); border:1px solid var(--line);
+    padding:14px 16px; border-radius:8px;
+  }
+  .cert-list svg{width:18px; height:18px; color:var(--teal); flex:none;}
+
+  /* footer / contact */
+  footer{padding:60px 0 50px;}
+  .contact-box{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:40px 34px; text-align:center;
+  }
+  .contact-box h2{
+    font-family:var(--display); font-size:clamp(1.4rem,3vw,2rem); margin:0 0 12px;
+  }
+  .contact-box p{color:var(--text-dim); margin:0 0 26px;}
+  .contact-icons{display:flex; justify-content:center; gap:14px; flex-wrap:wrap;}
+  .icon-btn{
+    display:inline-flex; align-items:center; gap:9px;
+    font-family:var(--mono); font-size:13px;
+    border:1px solid var(--line); border-radius:8px; padding:11px 16px;
+    text-decoration:none; color:var(--text); transition:.2s ease;
+  }
+  .icon-btn svg{width:16px; height:16px;}
+  .icon-btn:hover{border-color:var(--teal); color:var(--teal); transform:translateY(-1px);}
+  .fine-print{
+    text-align:center; margin-top:40px; font-family:var(--mono);
+    font-size:11.5px; color:var(--text-faint);
+  }
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .waveform path{animation:none; stroke-dashoffset:0;}
+    .meter-fill{animation:none; width:100%;}
+    .reveal{opacity:1; transform:none; transition:none;}
+    .btn:hover, .icon-btn:hover{transform:none;}
+  }
+
+  @media (max-width: 780px){
+    .about-grid, .project-grid, .skills-grid, .two-col{grid-template-columns:1fr;}
+    nav.nav-links{display:none;}
+    .nav-row{justify-content:center;}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#56a99f"/>
+      <stop offset="100%" stop-color="#e3a83b"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header class="site-nav">
+  <div class="nav-row">
+    <a href="#top" class="nav-mark">YS<span>_</span>SIGNAL</a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="eyebrow-row">
+      <span class="tag">Security Research</span>
+      <span class="tag teal">Quantitative Finance</span>
+      <span class="tag">Applied AI/ML</span>
+    </div>
+
+    <h1 class="name">Yashraj Shrivastava</h1>
+    <p class="thesis">
+      I build systems that pull <mark class="hl">signal out of noise</mark> — inside
+      encryption ciphers, financial markets, and machine learning models. Currently a
+      B.Tech Computer Science student at <mark class="hl teal">Symbiosis Institute of Technology, Pune</mark>.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn primary" href="mailto:yashraj.shri4@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        Email me
+      </a>
+      <a class="btn" href="https://github.com/YashrajSh/MyWebsite" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.7 5.6.7 11.9c0 5 3.2 9.3 7.8 10.8.6.1.8-.2.8-.6v-2.2c-3.2.7-3.8-1.4-3.8-1.4-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.1-3.1-.1-.3-.5-1.5.1-3.1 0 0 .9-.3 3 1.1a10.5 10.5 0 0 1 5.6 0c2.1-1.4 3-1.1 3-1.1.6 1.6.2 2.8.1 3.1.7.8 1.1 1.8 1.1 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.8-5.8 7.8-10.8C23.3 5.6 18.3.5 12 .5Z"/></svg>
+        GitHub
+      </a>
+      <a class="btn" href="https://linkedin.com" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM3.3 8.75h3.28V21H3.3V8.75Zm6.3 0h3.14v1.68h.05c.44-.82 1.5-1.68 3.1-1.68 3.32 0 3.93 2.05 3.93 4.72V21h-3.28v-5.86c0-1.4-.03-3.2-1.95-3.2-1.96 0-2.26 1.5-2.26 3.1V21H9.6V8.75Z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+
+    <svg class="waveform" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,45 C 40,10 80,80 120,45 C 160,10 200,80 240,45 C 280,15 300,15 340,45
+               C 380,75 420,15 460,45 C 500,70 520,20 560,45 C 610,72 640,18 680,45
+               C 720,68 750,22 790,45 C 830,66 860,24 900,45 C 930,60 960,30 1000,45"/>
+    </svg>
+  </section>
+
+  <!-- ABOUT / EDUCATION -->
+  <section id="about" class="wrap reveal">
+    <div class="eyebrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+      About &amp; Education
+    </div>
+    <h2 class="section-title">Where the interests meet</h2>
+
+    <div class="about-grid">
+      <div class="about-copy">
+        <p>
+          My work sits at the overlap of three fields that all, underneath, ask the same question:
+          <mark class="hl">how do you separate a true pattern from randomness?</mark>
+          In cryptography that's designing ciphers that look like pure noise to an attacker.
+          In markets, it's filtering a real trading signal out of volatile, noisy price action.
+          In machine learning, it's teaching a model to read faint emotional or behavioural cues
+          buried in messy, multimodal data.
+        </p>
+        <p>
+          I've worked on all three — lightweight cipher design at
+          <mark class="hl teal">DRDO ITR</mark> (Defence Research and Development Organisation,
+          Integrated Test Range), market analysis at a finance firm, and independent projects
+          spanning trading-bot risk management and affective AI.
+        </p>
+      </div>
+
+      <div class="edu-list">
+        <div class="edu-card">
+          <h3>Symbiosis Institute of Technology, Pune</h3>
+          <div class="edu-meta">B.Tech, Computer Science · Maharashtra · 2023–2027</div>
+          <div class="edu-score">CGPA 8.16 / 10</div>
+        </div>
+        <div class="edu-card">
+          <h3>New GreenField Public Academy</h3>
+          <div class="edu-meta">Class XII, CBSE (Central Board of Secondary Education) · Indore · 2021–2023</div>
+          <div class="edu-score">84.6%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="wrap reveal">
+    <div class="eyebrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v13H3z"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      Experience
+    </div>
+    <h2 class="section-title">Recent roles</h2>
+
+    <div class="card">
+      <div class="domain-tag">Cryptography &amp; Security</div>
+      <div class="card-head">
+        <div>
+          <h3>Summer Intern</h3>
+          <div class="card-org">Defence Research and Development Organisation (DRDO), Integrated Test Range (ITR) &middot; Odisha, India</div>
+        </div>
+        <div class="card-period">Summer 2026</div>
+      </div>
+      <ul class="bullets">
+        <li>Designed highly secure, lightweight S-boxes (substitution boxes) for data encryption on low-power devices without compromising memory efficiency.</li>
+        <li>Trained a Reinforcement Learning (RL) agent to navigate massive combinations, using semi-bent Boolean functions to guarantee perfectly balanced, unpredictable code.</li>
+        <li>Tested grid architectures using 3-bit and 4-bit Cellular Automata neighborhoods to identify optimal spatial layouts for data-scrambling patterns.</li>
+        <li>Discovered a lightweight configuration achieving a perfect <mark class="hl">nonlinearity score of 112</mark>, matching heavy-duty AES (Advanced Encryption Standard) industry benchmarks with far lower computational overhead.</li>
+      </ul>
+      <div class="meter-box">
+        <span class="meter-label">Nonlinearity score</span>
+        <div class="meter-track"><div class="meter-fill"></div></div>
+        <span class="meter-val">112 / 112</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="domain-tag">Quantitative Finance</div>
+      <div class="card-head">
+        <div>
+          <h3>Intern</h3>
+          <div class="card-org">Matthew Finserv Pvt. Ltd. &middot; Indore, Madhya Pradesh</div>
+        </div>
+        <div class="card-period">Dec 2024 – Jan 2025</div>
+      </div>
+      <ul class="bullets">
+        <li>Gained hands-on exposure to financial markets, portfolio construction, and risk assessment.</li>
+        <li>Analyzed equities, bonds, and mutual funds, and conducted small/mid-cap market evaluations.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="wrap reveal">
+    <div class="eyebrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/></svg>
+      Projects
+    </div>
+    <h2 class="section-title">Selected builds</h2>
+
+    <div class="project-grid">
+      <div class="card">
+        <h3>AlgoSentinel</h3>
+        <div class="card-org">Behavioral guardrail for trading bots</div>
+        <ul class="bullets" style="margin-top:14px;">
+          <li>Built a risk-management microservice using a PyTorch TCN (Temporal Convolutional Network) Autoencoder with 1D causal dilated convolutions to process 3D log-telemetry tensors.</li>
+          <li>Engineered a low-latency ingestion pipeline via Redis Streams and a Pub/Sub emergency circuit that triggers KILL / FLATTEN commands against Binance and Zerodha APIs (Application Programming Interfaces) to prevent liquidation.</li>
+          <li>Integrated SHAP (SHapley Additive exPlanations) as a real-time explainability layer to compute feature-attribution scores on anomalous telemetry windows.</li>
+        </ul>
+        <div class="chip-row">
+          <span class="chip">PyTorch</span><span class="chip">Redis Streams</span>
+          <span class="chip">SHAP</span><span class="chip">Binance API</span><span class="chip">Zerodha API</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>JOY</h3>
+        <div class="card-org">AI-powered multimodal emotional therapist</div>
+        <ul class="bullets" style="margin-top:14px;">
+          <li>Engineered a multimodal virtual assistant using affective computing and Natural Language Processing (NLP) to deliver personalized, context-aware therapeutic interactions.</li>
+          <li>Architected conversational flows integrating real-time sentiment analysis and multimodal data pipelines to dynamically adjust responses to nuanced emotional states.</li>
+          <li>Implemented emotion-recognition models using Python, NLTK (Natural Language Toolkit), and Hugging Face Transformers for affective-state classification.</li>
+        </ul>
+        <div class="chip-row">
+          <span class="chip">Python</span><span class="chip">NLTK</span>
+          <span class="chip">Hugging Face</span><span class="chip">Sentiment Analysis</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="wrap reveal">
+    <div class="eyebrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+      Technical Skills
+    </div>
+    <h2 class="section-title">Tools &amp; concepts</h2>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 5l-2 14"/></svg>Programming</h3>
+        <div class="chip-row"><span class="chip mini">Java</span><span class="chip mini">Python</span><span class="chip mini">SQL</span><span class="chip mini">C</span></div>
+      </div>
+      <div class="skill-card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l3-4 3 3 4-6"/></svg>Data Science</h3>
+        <div class="chip-row">
+          <span class="chip mini">EDA (Exploratory Data Analysis)</span><span class="chip mini">Feature Engineering</span>
+          <span class="chip mini">Normalization</span><span class="chip mini">Excel</span><span class="chip mini">Tableau</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>AI &amp; Machine Learning</h3>
+        <div class="chip-row">
+          <span class="chip mini">Machine Learning</span><span class="chip mini">Deep Learning</span>
+          <span class="chip mini">GenAI (Generative AI)</span><span class="chip mini">NLP</span>
+          <span class="chip mini">CV (Computer Vision)</span><span class="chip mini">Regression</span>
+          <span class="chip mini">Classification</span><span class="chip mini">Clustering</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Frameworks &amp; Libraries</h3>
+        <div class="chip-row">
+          <span class="chip mini">PyTorch</span><span class="chip mini">Diffusers</span><span class="chip mini">Scikit-learn</span>
+          <span class="chip mini">OpenCV</span><span class="chip mini">Matplotlib</span><span class="chip mini">Seaborn</span>
+          <span class="chip mini">NumPy</span><span class="chip mini">Pandas</span><span class="chip mini">NLTK</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.7A4.5 4.5 0 0 1 18 18H6Z"/></svg>Web &amp; Cloud</h3>
+        <div class="chip-row">
+          <span class="chip mini">FastAPI</span><span class="chip mini">AWS EC2 (Elastic Compute Cloud)</span>
+          <span class="chip mini">AWS ELB (Elastic Load Balancing)</span><span class="chip mini">Docker</span><span class="chip mini">GitHub</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Databases</h3>
+        <div class="chip-row"><span class="chip mini">MongoDB</span><span class="chip mini">MySQL</span><span class="chip mini">Redis</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section class="wrap reveal">
+    <div class="eyebrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Leadership &amp; Volunteering
+    </div>
+    <h2 class="section-title">Beyond the code</h2>
+
+    <div class="two-col">
+      <div class="simple-card">
+        <h3>EPIC Cell — SIT Pune</h3>
+        <div class="role">Core Member &middot; Sep 2024 – Sep 2025</div>
+        <p>Coordinated technical events and led sponsorship outreach, supporting large-scale events on budget.</p>
+      </div>
+      <div class="simple-card">
+        <h3>StartupCon 4.0</h3>
+        <div class="role">Co-Head of Finance &middot; Jan 2025 – Feb 2025</div>
+        <p>Directed event budgets and financial planning, engaging sponsors and stakeholders through targeted proposals.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="wrap reveal">
+    <div class="eyebrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M9 14 L7 22 12 19 17 22 15 14"/></svg>
+      Certifications
+    </div>
+    <h2 class="section-title">Credentials</h2>
+
+    <ul class="cert-list">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+        AWS (Amazon Web Services) Cloud Practitioner Essentials
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+        Complete Data Science, Deep Learning (DL), Machine Learning (ML) &amp; NLP Bootcamp — Krish Naik (Udemy)
+      </li>
+    </ul>
+  </section>
+
+  <!-- CONTACT -->
+  <footer id="contact" class="wrap reveal">
+    <div class="contact-box">
+      <h2>Let's talk signal.</h2>
+      <p>Open to quant, research, and applied-AI conversations — reach out any way that's easiest.</p>
+      <div class="contact-icons">
+        <a class="icon-btn" href="mailto:yashraj.shri4@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          yashraj.shri4@gmail.com
+        </a>
+        <a class="icon-btn" href="tel:+916264321351">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .6 2.9a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.5 2.9.6a2 2 0 0 1 1.8 2Z"/></svg>
+          +91 6264321351
+        </a>
+        <a class="icon-btn" href="https://github.com/YashrajSh/MyWebsite" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.7 5.6.7 11.9c0 5 3.2 9.3 7.8 10.8.6.1.8-.2.8-.6v-2.2c-3.2.7-3.8-1.4-3.8-1.4-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.1-3.1-.1-.3-.5-1.5.1-3.1 0 0 .9-.3 3 1.1a10.5 10.5 0 0 1 5.6 0c2.1-1.4 3-1.1 3-1.1.6 1.6.2 2.8.1 3.1.7.8 1.1 1.8 1.1 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.8-5.8 7.8-10.8C23.3 5.6 18.3.5 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a class="icon-btn" href="https://linkedin.com" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM3.3 8.75h3.28V21H3.3V8.75Zm6.3 0h3.14v1.68h.05c.44-.82 1.5-1.68 3.1-1.68 3.32 0 3.93 2.05 3.93 4.72V21h-3.28v-5.86c0-1.4-.03-3.2-1.95-3.2-1.96 0-2.26 1.5-2.26 3.1V21H9.6V8.75Z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+    <p class="fine-print">Pune, Maharashtra, India &middot; Built as a static, dependency-light HTML page.</p>
+  </footer>
+</main>
+
+<script>
+  // Scroll reveal, respects prefers-reduced-motion via CSS fallback above
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+</script>
+</body>
+</html>
